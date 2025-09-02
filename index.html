@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Analisa Market Crypto — ZAIN.NET</title>
+  <link rel="stylesheet" href="style.css"/>
+  <!-- Chart.js + candlestick plugin (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@3.3.0/dist/chartjs-chart-financial.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>📊 Analisa Market Crypto</h1>
+      <div class="sig">CREATE BY <b>ZAIN.NET</b> • WA <b>085231176586</b></div>
+    </div>
+    <div class="status">
+      <span id="statusDot" class="dot red"></span>
+      <span id="statusText">Idle</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls card">
+      <div class="row">
+        <label>Timeframe
+          <select id="timeframe">
+            <option value="15m">15m</option>
+            <option value="1h">1h</option>
+            <option value="4h" selected>4h</option>
+            <option value="1d">1D</option>
+          </select>
+        </label>
+        <label>Top N USDT
+          <input id="topN" type="number" value="50" min="1" max="200"/>
+        </label>
+        <label>Modal (USDT)
+          <input id="modal" type="number" value="1000" min="10" step="10"/>
+        </label>
+        <label>Risk (%)
+          <input id="risk" type="number" value="1" step="0.1" min="0.1" max="10"/>
+        </label>
+        <label>Interval (detik)
+          <input id="interval" type="number" value="300" min="10" step="5"/>
+        </label>
+        <label>Sort
+          <select id="sortBy">
+            <option value="volume" selected>Volume</option>
+            <option value="score">Skor Sinyal</option>
+            <option value="price">Harga</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <button id="startBtn" class="btn primary">▶ Mulai Scan</button>
+        <button id="stopBtn" class="btn danger">⏹ Stop</button>
+        <button id="exportCsvBtn" class="btn">Export CSV</button>
+        <button id="exportJsonBtn" class="btn">Export JSON</button>
+        <span class="hint">Auto-refresh sesuai interval. Data publik Binance.</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Hasil Analisa</h3>
+        <div class="table-wrap">
+          <table id="tbl">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Pair</th>
+                <th>Volume (24h)</th>
+                <th>Harga</th>
+                <th>Sinyal</th>
+                <th>Skor</th>
+                <th>SL</th>
+                <th>TP</th>
+                <th>Detail</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Chart</h3>
+        <canvas id="chart" height="380"></canvas>
+        <div id="chartNote" class="muted">Klik tombol “Detail” pada salah satu pair untuk melihat chart + indikator.</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>History (localStorage)</h3>
+        <div class="row g8">
+          <button id="clearHistoryBtn" class="btn danger subtle">Clear History</button>
+          <button id="downloadHistoryBtn" class="btn">Download JSON</button>
+        </div>
+        <ul id="historyList" class="history"></ul>
+      </div>
+
+      <div class="card">
+        <h3>Logs</h3>
+        <pre id="logs" class="logs"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer muted">
+    © <span id="year"></span> ZAIN.NET • Scanner spot USDT Binance • Edukasi, bukan nasihat finansial.
+  </footer>
+
+  <!-- Modal Detail -->
+  <dialog id="detailModal" class="modal">
+    <div class="modal-body card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Detail</h3>
+        <button id="closeModal" class="btn danger">Tutup</button>
+      </div>
+      <div id="modalContent" class="modal-content"></div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
